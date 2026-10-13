@@ -3,18 +3,15 @@
  * @return {number}
  */
 var maxSubArray = function(nums) {
-    let maxSum = nums[0];
+   let curr_sum = nums[0];
+   let max_sum = nums[0];
 
-    let currentSum = nums[0];
+   for(let index=1; index < nums.length; index++) {
+        curr_sum = Math.max(curr_sum + nums[index], nums[index]);
+        max_sum = Math.max(max_sum, curr_sum);
+   }
 
-    for(let index=1; index < nums.length; index++) {
-        currentSum = Math.max(nums[index], nums[index]+currentSum);
-        maxSum = Math.max(currentSum, maxSum);
-        console.log(index, nums[index], currentSum, maxSum);
-    }
-
-    return maxSum;
-
+   return max_sum;
 };
 
 // Synced seamlessly with LeetHub Pro
