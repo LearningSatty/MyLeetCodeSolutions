@@ -17,7 +17,7 @@ function subsetRecur(i, arr, res, subset) {
     
     // add subset at end of array
     if (i === arr.length) {
-        res.push([...subset]);
+        res.push([...subset]); // must pass like [...] (pass by value), since array are passed by reference, which will be overrided by []
         return;
     }
     
